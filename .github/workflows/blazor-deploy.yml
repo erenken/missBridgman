@@ -29,7 +29,6 @@ jobs:
         uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 11.0.x
-          include-prerelease: true
 
       - name: Check deployment configuration
         env:
@@ -58,7 +57,7 @@ jobs:
       - name: Publish application
         run: |
           set -euo pipefail
-          dotnet publish MissBridgman.Web/MissBridgman.Web.csproj \
+          dotnet publish MissBridgman.Web/MissBridgman.Web.csproj -warnaserror \
             --configuration Release \
             --framework net11.0 \
             --runtime linux-x64 \
