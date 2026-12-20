@@ -22,10 +22,11 @@ jobs:
         uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 11.0.x
-          include-prerelease: true
 
       - name: Build solution
-        run: dotnet build MissBridgman.slnx --configuration Release --verbosity minimal
+        run: dotnet build MissBridgman.slnx --configuration Release --verbosity minimal -warnaserror -p:NuGetAuditMode=all
+      - name: Report stable NuGet updates
+        run: dotnet package list --project MissBridgman.slnx --outdated --no-restore
 
       - name: Run automated tests
         run: dotnet test MissBridgman.slnx --configuration Release --no-build --no-restore --verbosity minimal
